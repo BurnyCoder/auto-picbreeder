@@ -3,3 +3,5 @@ node_modules/
 *.log
 images/
 .env
+# Build output: Vue CLI inlines VUE_APP_* env vars (incl. API keys) into it
+dist/
