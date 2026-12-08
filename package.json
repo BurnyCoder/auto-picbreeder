@@ -7,7 +7,8 @@
     "server": "node server.js",
     "dev": "node server.js & vue-cli-service serve",
     "build": "vue-cli-service build",
-    "test": "node tests/openaiService.test.js"
+    "test": "node tests/openaiService.test.js",
+    "demo:capture": "node scripts/capture-demo.mjs"
   },
   "dependencies": {
     "bootstrap": "^4.5.3",
@@ -22,7 +23,9 @@
     "@vue/cli-plugin-router": "~4.5.0",
     "@vue/cli-service": "~4.5.0",
     "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
+    "puppeteer-core": "^26.0.0",
     "vue-template-compiler": "^2.6.11"
   },
   "browserslist": [
