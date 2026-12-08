@@ -1,7 +1,7 @@
 node_modules/
 .DS_Store
 *.log
-images/
+/images/
 .env
 # Build output: Vue CLI inlines VUE_APP_* env vars (incl. API keys) into it
 dist/
