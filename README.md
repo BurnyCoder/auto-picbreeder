@@ -245,7 +245,7 @@ sequenceDiagram
 
 ## How it compares
 
-**Related systems.** Only facts stated in the cited sources are listed.
+**Related systems.** Only facts stated in the cited sources or their published code are listed; `file:line` entries point to that code (neurogram: `src/neurogram.js` in [[6]](#references); Southwestern remake: the built `js/evolve.f8d8b2ad.js` in [[7]](#references)).
 
 | | Picbreeder [[1]](#references)[[2]](#references) | neurogram [[6]](#references) | Southwestern remake [[7]](#references) | Earle et al. [[8]](#references) | **Auto Picbreeder (this repo)** |
 |---|---|---|---|---|---|
@@ -253,6 +253,10 @@ sequenceDiagram
 | Who selects | human users online | human | human | VLM agents (repo lists Gemini and Qwen3-VL models) | human, or an OpenAI model |
 | Representation | CPPNs evolved by NEAT | CPPN-NEAT in JavaScript | neurogram code | CPPN + NEAT (Python reimplementation) | neurogram code |
 | Runs in | browser (Java applet, per [[6]](#references)) | browser (JavaScript, HTML5 canvas) | browser (Vue) | Python | browser (Vue 2) + Node save server |
+| Images per generation | 15 | 25 (5×5, `neurogram.js:39-41`) | 25 (5×5) | 15 | 25 (5×5, `EvolveGrid.vue:134-136`) |
+| Parents per generation | "one or more" [[1]](#references); 1–14 [[2]](#references) | up to 4 (`maxSelected = 4`, `neurogram.js:53`) | up to 5 | "one or several" | human 1–5; LLM exactly 1 |
+| Crossover between parents | not stated | yes: copy if the two randomly drawn parents are the same, crossover otherwise (`neurogram.js:329-333`) | yes, same rule | yes, "in the case of multiple parents" | same rule as neurogram for human picks (`EvolveGrid.vue:446-450`); never in AI mode |
+| Persistence | server database (lineage, authorship, ratings, tags); images and CPPNs on the server filesystem ([[2]](#references) §4) | PNG download; optional publishing of the genome to the author's server and a public gallery | PNG download only (no storage code in the build) | shared archive that agents branch from and publish to | browser `localStorage` history (50 sessions); PNG + genome JSON to local `images/` via Express; optional chosen folder (Chromium); history export/import |
 | Collaboration | users branch from each other's images | not stated | placeholder UI in the recovered source | agents share an archive | none (single user, local) |
 | Published evaluation | yes | no | no | yes | **no** |
 
@@ -500,8 +504,8 @@ Picbreeder is based on an idea from Jimmy Secretan, originally proposed in a mee
 
 ## References
 
-1. J. Secretan, N. Beato, D. B. D'Ambrosio, A. Rodriguez, A. Campbell, K. O. Stanley. "Picbreeder: Evolving Pictures Collaboratively Online." *CHI 2008*, pp. 1759–1768. https://doi.org/10.1145/1357054.1357328
-2. J. Secretan, N. Beato, D. B. D'Ambrosio, A. Rodriguez, A. Campbell, J. T. Folsom-Kovarik, K. O. Stanley. "Picbreeder: A Case Study in Collaborative Evolutionary Exploration of Design Space." *Evolutionary Computation* 19(3):373–403, 2011. https://doi.org/10.1162/evco_a_00030
+1. J. Secretan, N. Beato, D. B. D'Ambrosio, A. Rodriguez, A. Campbell, K. O. Stanley. "Picbreeder: Evolving Pictures Collaboratively Online." *CHI 2008*, pp. 1759–1768. https://doi.org/10.1145/1357054.1357328 ; archived author copy: https://web.archive.org/web/2019/http://eplex.cs.ucf.edu/papers/secretan_chi08.pdf
+2. J. Secretan, N. Beato, D. B. D'Ambrosio, A. Rodriguez, A. Campbell, J. T. Folsom-Kovarik, K. O. Stanley. "Picbreeder: A Case Study in Collaborative Evolutionary Exploration of Design Space." *Evolutionary Computation* 19(3):373–403, 2011. https://doi.org/10.1162/evco_a_00030 ; archived author manuscript: https://web.archive.org/web/2019/http://eplex.cs.ucf.edu/papers/secretan_ecj11.pdf
 3. K. O. Stanley. "Compositional pattern producing networks: A novel abstraction of development." *Genetic Programming and Evolvable Machines* 8(2):131–162, 2007. https://doi.org/10.1007/s10710-007-9028-8
 4. K. O. Stanley, R. Miikkulainen. "Evolving Neural Networks through Augmenting Topologies." *Evolutionary Computation* 10(2):99–127, 2002. https://doi.org/10.1162/106365602320169811
 5. H. Takagi. "Interactive evolutionary computation: fusion of the capabilities of EC optimization and human evaluation." *Proceedings of the IEEE* 89(9):1275–1296, 2001. https://doi.org/10.1109/5.949485
